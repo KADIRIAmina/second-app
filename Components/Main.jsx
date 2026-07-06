@@ -17,7 +17,7 @@ export default function Main() {
 
         const buttonElement = padStates.map((pad) => (
     
-            <Pads on={pad.on} color={pad.color} key={pad.id}  />
+            <Pads key={pad.id} on={pad.on} color={pad.color}   />
             
         ))
     
