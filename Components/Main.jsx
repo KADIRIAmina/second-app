@@ -10,6 +10,13 @@ import pads from './pads.js';
 
 export default function Main() {
     const [padStates, setPadStates] = react.useState(pads);
+    function toggle(id){
+      setPadStates (prevPads => prevPads.map( item => {
+        return item.id === id ? {...item, on: !item.on} : item
+      }
+       
+    ))
+    }
     
   
 
@@ -17,7 +24,7 @@ export default function Main() {
 
         const buttonElement = padStates.map((pad) => (
     
-            <Pads key={pad.id} on={pad.on} color={pad.color}   />
+            <Pads key={pad.id} id={pad.id} on={pad.on} color={pad.color} toggle={toggle}  />
             
         ))
     
